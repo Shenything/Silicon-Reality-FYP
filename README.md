@@ -18,22 +18,20 @@ The primary objectives of this project are:
 - Improve understanding of computer hardware through interaction.
 - Create an intuitive and accessible user interface.
 - Evaluate the effectiveness of VR as a learning tool.
-- Apply modern software engineering practices throughout development.
+- Simulation of temperature and airflow.
 
 ---
 
 ## Features
 
-Current and planned features include:
-
 - Interactive VR environment
 - 3D computer hardware models
-- Educational information panels
+- Airflow and Temperature simulation
 - Object interaction and manipulation
 - Guided learning scenarios
 - Progress tracking
 - User-friendly VR interface
-- Future assessment and quiz functionality
+
 
 ---
 
