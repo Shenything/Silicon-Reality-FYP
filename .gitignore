@@ -1,0 +1,14 @@
+# Godot
+.godot/
+.import/
+
+# Android
+android/build/
+android/.gradle/
+
+# Exports
+*.apk
+*.aab
+
+# Misc
+*.tmp

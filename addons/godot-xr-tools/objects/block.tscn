@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bneikr1l2k6bk"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_sskp5"]
+[ext_resource type="Shader" uid="uid://dwkf23hpmvosv" path="res://addons/godot-xr-tools/objects/block.gdshader" id="2_xon3n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m44ay"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dg77c"]
+render_priority = 0
+shader = ExtResource("2_xon3n")
+shader_parameter/hologram_color = Color(0, 0.8, 1, 1)
+shader_parameter/scanline_density = 80.0
+shader_parameter/scanline_speed = 1.5
+shader_parameter/opacity = 0.45
+shader_parameter/edge_strength = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_vyqbf"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Block" unique_id=753487015 instance=ExtResource("1_sskp5")]
+freeze = true
+ranged_grab_method = 0
+second_hand_grab = 1
+
+[node name="CollisionShape3D" parent="." index="0"]
+shape = SubResource("BoxShape3D_m44ay")
+debug_color = Color(0.4584062, 0.3576635, 0.44903862, 0)
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=1676960416]
+material_override = SubResource("ShaderMaterial_dg77c")
+mesh = SubResource("BoxMesh_vyqbf")

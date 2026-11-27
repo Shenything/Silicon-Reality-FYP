@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://b2yg5atk5pbtc"]
+
+[ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="2_1bvp3"]
+[ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://d3s0jegf711b3" path="res://addons/hand_pose_detector/hand_pose.gd" id="4_272bh"]
+[ext_resource type="Script" uid="uid://bfkbtjdud2lii" path="res://addons/hand_pose_detector/hand_pose_set.gd" id="5_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bh8isvqs258cp" path="res://addons/hand_pose_detector/hand_pose_controller.tscn" id="6_kek77"]
+[ext_resource type="Script" uid="uid://bc1e4geqb4jmx" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="7_4c57u"]
+[ext_resource type="Script" uid="uid://dhntkqsh1gwu1" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="8_efxa6"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bneikr1l2k6bk" path="res://addons/godot-xr-tools/objects/block.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="11_efxa6"]
+[ext_resource type="Shader" uid="uid://dwkf23hpmvosv" path="res://addons/godot-xr-tools/objects/block.gdshader" id="11_ycdy4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+sky = SubResource("Sky_ig7tw")
+ambient_light_source = 2
+ambient_light_color = Color(0.3217281, 0.3217279, 0.3217281, 1)
+glow_enabled = true
+
+[sub_resource type="Resource" id="Resource_efxa6"]
+resource_local_to_scene = true
+script = ExtResource("5_5vw27")
+poses = Array[ExtResource("4_272bh")]([ExtResource("4_7mycd")])
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+script = ExtResource("7_4c57u")
+pose = ExtResource("4_7mycd")
+action_type = 1
+action_name = "grip"
+metadata/_custom_type_script = "uid://bc1e4geqb4jmx"
+
+[sub_resource type="Resource" id="Resource_7mycd"]
+script = ExtResource("8_efxa6")
+actions = Array[ExtResource("7_4c57u")]([SubResource("Resource_dg77c")])
+metadata/_custom_type_script = "uid://dhntkqsh1gwu1"
+
+[sub_resource type="Resource" id="Resource_6uvdf"]
+script = ExtResource("5_5vw27")
+poses = Array[ExtResource("4_272bh")]([ExtResource("4_7mycd")])
+metadata/_custom_type_script = "uid://bfkbtjdud2lii"
+
+[sub_resource type="FontVariation" id="FontVariation_vyqbf"]
+
+[sub_resource type="TextMesh" id="TextMesh_vyqbf"]
+text = "Silicon Reality"
+uppercase = true
+depth = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0njh"]
+render_priority = 0
+shader = ExtResource("11_ycdy4")
+shader_parameter/hologram_color = Color(0.8627451, 0.078431375, 0.23529412, 1)
+shader_parameter/scanline_density = 10.0
+shader_parameter/scanline_speed = 1.0
+shader_parameter/opacity = 0.3
+shader_parameter/edge_strength = 2.0
+
+[sub_resource type="TextMesh" id="TextMesh_efxa6"]
+text = "Start"
+font_size = 8
+depth = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyqbf"]
+render_priority = 0
+shader = ExtResource("11_ycdy4")
+shader_parameter/hologram_color = Color(1, 1, 1, 1)
+shader_parameter/scanline_density = 10.0
+shader_parameter/scanline_speed = 1.0
+shader_parameter/opacity = 0.3
+shader_parameter/edge_strength = 2.0
+
+[sub_resource type="TextMesh" id="TextMesh_dg77c"]
+text = "Tutorial"
+font_size = 8
+depth = 0.02
+
+[node name="Main" type="Node3D" unique_id=792487946]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=976686753]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1853358383]
+environment = SubResource("Environment_0xm2m")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1809985478]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1486700789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009074211, 1.7025433, -0.13446236)
+current = true
+
+[node name="LeftHand" type="XRNode3D" parent="XROrigin3D" unique_id=1646208607]
+tracker = &"/user/hand_tracker/left"
+
+[node name="HandPoseDetector" parent="XROrigin3D/LeftHand" unique_id=417330323 instance=ExtResource("2_1bvp3")]
+physics_interpolation_mode = 2
+hand_pose_set = SubResource("Resource_efxa6")
+
+[node name="HandPoseController" parent="XROrigin3D/LeftHand/HandPoseDetector" unique_id=1125613738 instance=ExtResource("6_kek77")]
+controller_action_map = SubResource("Resource_7mycd")
+
+[node name="RightHand" type="XRNode3D" parent="XROrigin3D" unique_id=379641977]
+tracker = &"/user/hand_tracker/right"
+
+[node name="HandPoseDetector" parent="XROrigin3D/RightHand" unique_id=2125924313 instance=ExtResource("2_1bvp3")]
+hand_tracker_name = "/user/hand_tracker/right"
+hand_pose_set = SubResource("Resource_6uvdf")
+
+[node name="HandPoseController" parent="XROrigin3D/RightHand/HandPoseDetector" unique_id=637132619 instance=ExtResource("6_kek77")]
+controller_tracker_name = "/user/hand_pose_controller/right"
+controller_action_map = SubResource("Resource_7mycd")
+hand_tracker_name = "/user/hand_tracker/right"
+
+[node name="LeftVirtualController" type="XRController3D" parent="XROrigin3D" unique_id=955220546]
+tracker = &"/user/hand_pose_controller/left"
+
+[node name="FunctionPickup" parent="XROrigin3D/LeftVirtualController" unique_id=687576897 instance=ExtResource("10_4c57u")]
+grab_distance = 0.1
+
+[node name="RightVirtualController" type="XRController3D" parent="XROrigin3D" unique_id=1517159232]
+tracker = &"/user/hand_pose_controller/right"
+
+[node name="FunctionPickup" parent="XROrigin3D/RightVirtualController" unique_id=1474243322 instance=ExtResource("10_4c57u")]
+grab_distance = 0.1
+
+[node name="Components" type="Node3D" parent="." unique_id=1599741262]
+
+[node name="Block" parent="Components" unique_id=753487015 instance=ExtResource("11_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009, 1.734, -0.68)
+collision_layer = 5
+gravity_scale = 0.0
+
+[node name="Block3" parent="Components" unique_id=1672935904 instance=ExtResource("11_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24551928, 1.7362942, -0.6866603)
+
+[node name="Block2" parent="Components" unique_id=1499624793 instance=ExtResource("11_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27212012, 1.7360837, -0.6979239)
+
+[node name="StartXR" parent="." unique_id=63262847 instance=ExtResource("11_efxa6")]
+enable_passthrough = true
+
+[node name="Label3D" type="Label3D" parent="." unique_id=964263993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5611801, -0.5888672)
+outline_modulate = Color(0.91235846, 0.9700679, 0.9811916, 1)
+font = SubResource("FontVariation_vyqbf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Label3D" unique_id=291734726]
+mesh = SubResource("TextMesh_vyqbf")
+surface_material_override/0 = SubResource("ShaderMaterial_e0njh")
+
+[node name="Menu" type="Node3D" parent="." unique_id=1190372587]
+
+[node name="Start Block" parent="Menu" unique_id=2015191356 instance=ExtResource("11_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16962546, 1.3040531, -0.68)
+collision_layer = 5
+gravity_scale = 0.0
+script = null
+
+[node name="Start" type="Label3D" parent="Menu/Start Block" unique_id=1754562813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16962546, -0.18635869, 0.09100002)
+outline_modulate = Color(0.95596343, 0.9559633, 0.95596343, 1)
+font = SubResource("FontVariation_vyqbf")
+font_size = 31
+outline_size = 9
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Menu/Start Block/Start" unique_id=2071557179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17305374, 0.072244644, -0.086746216)
+mesh = SubResource("TextMesh_efxa6")
+surface_material_override/0 = SubResource("ShaderMaterial_vyqbf")
+
+[node name="Tutorial Block" parent="Menu" unique_id=244184492 instance=ExtResource("11_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16795999, 1.3001621, -0.68)
+collision_layer = 5
+gravity_scale = 0.0
+script = null
+
+[node name="Tutorial" type="Label3D" parent="Menu/Tutorial Block" unique_id=579597882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.131, -0.589)
+outline_modulate = Color(0.95596343, 0.9559633, 0.95596343, 1)
+font = SubResource("FontVariation_vyqbf")
+font_size = 31
+outline_size = 9
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Menu/Tutorial Block/Tutorial" unique_id=285198957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0061929226, -1.2395363, 0.5931244)
+mesh = SubResource("TextMesh_dg77c")
+surface_material_override/0 = SubResource("ShaderMaterial_vyqbf")
