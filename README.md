@@ -43,7 +43,7 @@ A Blender MCP Server was utilized in the creation of assets for the project. The
 - Blender 5.3.1
 - TCP Socket server on localhost:9876
 
-# How the setup works
+### How the setup works
 
 | Component  | What it is | 
 | ------------- | ------------- |
@@ -53,4 +53,14 @@ A Blender MCP Server was utilized in the creation of assets for the project. The
 | MCP add-on (in Blender)  | Receives commands and runs them with Blenders Python API (bpy)  |
 | Local Socket  | Connector reaching Blender.  |
 | Blender 5.3.1 | 3D application being controlled.  |
+
+### Specs Utilized for the Blender MCP Server
+- Cpu - i7 10700k
+- GPU - RTX 2070 Super 8GB VRAM Edition
+- RAM - DDR4 32 GB 3200 MHZ 
+- Operating System - Windows 11
+
+The Blender MCP Server is hosted on a stronger machine as creating 3D assets requires more GPU power hence an RTX 2070 was used for creating the 3D Assets for Silicon Reality.
+The Assets can be found in the PC_Builder_Assets folder along with 3D Renders in PNG format which are utilized for the component icons inside of the game.
+
 
