@@ -55,7 +55,7 @@ A Blender MCP Server was utilized in the creation of assets for the project. The
 | Blender 5.3.1 | 3D application being controlled.  |
 
 ### Specs Utilized for the Blender MCP Server
-- Cpu - i7 10700k
+- Cpu - Intel i7 10700k
 - GPU - RTX 2070 Super 8GB VRAM Edition
 - RAM - DDR4 32 GB 3200 MHZ 
 - Operating System - Windows 11
