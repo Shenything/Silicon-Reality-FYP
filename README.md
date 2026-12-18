@@ -63,4 +63,6 @@ A Blender MCP Server was utilized in the creation of assets for the project. The
 The Blender MCP Server is hosted on a stronger machine as creating 3D assets requires more GPU power hence an RTX 2070 was used for creating the 3D Assets for Silicon Reality.
 The Assets can be found in the PC_Builder_Assets folder along with 3D Renders in PNG format which are utilized for the component icons inside of the game.
 
+Video Demonstration - https://youtu.be/r964RGk6840
+
 
